@@ -49,6 +49,14 @@ export default function Register() {
       nextErrors.password = 'Password is required.';
     } else if (formData.password.length < 6) {
       nextErrors.password = 'Password must be at least 6 characters.';
+    } else if (
+      !/[A-Z]/.test(formData.password) ||
+      !/[a-z]/.test(formData.password) ||
+      !/\d/.test(formData.password) ||
+      !/[^A-Za-z0-9]/.test(formData.password)
+    ) {
+      nextErrors.password =
+        'Password must include uppercase, lowercase, a number, and a special character.';
     }
 
     if (formData.confirmPassword !== formData.password) {
@@ -69,6 +77,7 @@ export default function Register() {
         fullName: formData.fullName.trim(),
         email: formData.email.trim(),
         password: formData.password,
+        confirmPassword: formData.confirmPassword,
       });
       toast.success('Registration successful! Please sign in.');
       navigate('/login');

@@ -36,15 +36,13 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
   const data = error?.response?.data;
   if (!data) return error?.message || fallback;
   if (typeof data === 'string') return data;
+  if (Array.isArray(data.errors) && data.errors.length > 0) return data.errors.join(', ');
+  if (data.errors && typeof data.errors === 'object') {
+    const messages = Object.values(data.errors).flat().filter(Boolean);
+    if (messages.length > 0) return messages.join(' ');
+  }
   if (data.message) return data.message;
   if (data.title) return data.title;
-  if (Array.isArray(data.errors)) return data.errors.join(', ');
-  if (data.errors && typeof data.errors === 'object') {
-    const firstKey = Object.keys(data.errors)[0];
-    if (firstKey && Array.isArray(data.errors[firstKey])) {
-      return data.errors[firstKey][0];
-    }
-  }
   return fallback;
 }
 
