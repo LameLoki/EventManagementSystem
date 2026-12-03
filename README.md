@@ -22,7 +22,7 @@ A full-stack web application for managing events, bookings, and participants. Bu
 
 | Layer | Technology |
 |-------|-----------|
-| Backend | ASP.NET Core 8 Web API |
+| Backend | ASP.NET Core 10 Web API |
 | Frontend | React 18 + Vite |
 | Styling | Tailwind CSS |
 | Database | SQLite (dev) / Azure SQL (prod) |
@@ -34,7 +34,7 @@ A full-stack web application for managing events, bookings, and participants. Bu
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Node.js 20+](https://nodejs.org/)
 - [Git](https://git-scm.com/)
 
@@ -66,7 +66,7 @@ npm run dev                  # Runs on http://localhost:5173
 EventManagementSystem/
 ├── .github/workflows/       # CI/CD pipeline
 │   └── ci-cd.yml
-├── EMS.API/                 # ASP.NET Core 8 Backend
+├── EMS.API/                 # ASP.NET Core 10 Backend
 │   ├── Controllers/         # API endpoints
 │   ├── Models/              # Entity models
 │   ├── DTOs/                # Data transfer objects
@@ -148,7 +148,7 @@ Add this in GitHub → Settings → Secrets and variables → Actions → Variab
 ## ☁️ Azure Deployment
 
 1. Create a **Resource Group** in Azure Portal
-2. Create an **App Service** (F1 Free tier, .NET 8, Linux)
+2. Create an **App Service** (F1 Free tier, .NET 10, Linux)
 3. Create an **Azure SQL Database** (Free tier: 32GB)
 4. Configure App Service → Configuration → Application Settings:
    - `ConnectionStrings__DefaultConnection`: your Azure SQL connection string
