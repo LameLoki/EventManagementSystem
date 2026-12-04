@@ -1,6 +1,6 @@
 # 🎫 Event Management System (EMS)
 
-A full-stack web application for managing events, bookings, and participants. Built with **ASP.NET Core 8 Web API** (backend) and **React 18 + Vite + Tailwind CSS** (frontend).
+A full-stack web application for managing events, bookings, and participants. Built with **ASP.NET Core 10 Web API** (backend) and **React 18 + Vite + Tailwind CSS** (frontend).
 
 ## 📋 Features
 
